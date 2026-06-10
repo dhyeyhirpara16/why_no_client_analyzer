@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result | WHY NO CLIENT?</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <main class="container result-page">
+        <header class="panel top-card">
+            <div>
+                <p class="eyebrow">Report #{{ report.id }} | {{ report.created_at }}</p>
+                <h1>{{ report.business_name }}</h1>
+                <p class="muted">{{ report.business_type|title }}</p>
+            </div>
+            <div class="summary">
+                <div class="big-score">{{ report.overall_failure_score }}<span>/100</span></div>
+                <p>Overall Failure Score</p>
+                <span class="risk-tag risk-{{ report.risk_level|lower }}">{{ report.risk_level }} RISK</span>
+            </div>
+        </header>
+
+        <section class="panel">
+            <h2>Dimension Scores</h2>
+            <div class="score-grid">
+                {% for item in report.dimension_scores %}
+                    <div class="score-item">
+                        <div class="score-head">
+                            <span>{{ item.name }}</span>
+                            <strong>{{ item.score }}/10</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" data-width="{{ item.percent }}"></div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        {% if comparison %}
+        <section class="panel">
+            <h2>Compare: Past vs Now</h2>
+            <p class="muted">Previous report: #{{ comparison.previous_id }} ({{ comparison.previous_created_at }})</p>
+            <p class="comparison-overall">
+                Overall change:
+                <strong class="{{ 'good' if comparison.overall_delta > 0 else 'bad' if comparison.overall_delta < 0 else '' }}">
+                    {% if comparison.overall_delta > 0 %}+{% endif %}{{ comparison.overall_delta }} points
+                </strong>
+            </p>
+            <div class="compare-grid">
+                {% for item in comparison.dimensions %}
+                    <div class="compare-item">
+                        <span>{{ item.name }}</span>
+                        <strong class="{{ 'good' if item.delta > 0 else 'bad' if item.delta < 0 else '' }}">
+                            {{ item.previous_score }} -> {{ item.current_score }}
+                            ({% if item.delta > 0 %}+{% endif %}{{ item.delta }})
+                        </strong>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="panel warning-panel">
+            <h2>HARSH REALITY CHECK</h2>
+            <ul class="truth-list">
+                {% for line in report.harsh_reality %}
+                    <li>{{ line }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="panel two-col">
+            <div>
+                <h2>Top 5 Reasons Clients Reject You</h2>
+                <ol>
+                    {% for item in report.top_reasons %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ol>
+            </div>
+            <div>
+                <h2>Fix First (Priority Order)</h2>
+                <ul class="checklist">
+                    {% for item in report.fix_priorities %}
+                        <li>
+                            <label>
+                                <input type="checkbox">
+                                <span>{{ item }}</span>
+                            </label>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+
+        <section class="panel two-col">
+            <div>
+                <h2>7-Day Action Plan</h2>
+                <ol>
+                    {% for item in report.action_plan_7d %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ol>
+            </div>
+            <div>
+                <h2>30-Day Improvement Roadmap</h2>
+                <ol>
+                    {% for item in report.roadmap_30d %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </section>
+
+        <section class="actions print-hide">
+            <a href="{{ url_for('analyze') }}" class="btn btn-secondary">Run New Analysis</a>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Home</a>
+            <button id="printButton" class="btn btn-primary">Download Printable Report</button>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

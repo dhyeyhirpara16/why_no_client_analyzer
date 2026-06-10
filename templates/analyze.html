@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Run Analysis | WHY NO CLIENT?</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <main class="container form-page">
+        <section class="panel form-panel">
+            <h1>Business Reality Analyzer</h1>
+            <p class="muted">Fill in the facts. The report will diagnose why clients are rejecting you.</p>
+
+            <form id="analysisForm" action="{{ url_for('analyze') }}" method="post">
+                <div class="form-grid">
+                    <label>
+                        Business name
+                        <input type="text" name="business_name" required placeholder="Acme Growth Studio">
+                    </label>
+
+                    <label>
+                        Business type
+                        <select name="business_type" required>
+                            <option value="freelancer">Freelancer</option>
+                            <option value="agency">Agency</option>
+                            <option value="startup">Startup</option>
+                            <option value="local shop">Local shop</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Website URL (optional)
+                        <input type="url" name="website_url" placeholder="https://yourdomain.com">
+                    </label>
+
+                    <label>
+                        Instagram / social link (optional)
+                        <input type="url" name="social_link" placeholder="https://instagram.com/yourbrand">
+                    </label>
+                </div>
+
+                <label>
+                    Services offered
+                    <textarea name="services_offered" required rows="4" placeholder="Describe exactly what you sell and outcomes promised."></textarea>
+                </label>
+
+                <div class="form-grid">
+                    <label>
+                        Pricing range
+                        <input type="text" name="pricing_range" required placeholder="$300 - $1500">
+                    </label>
+                    <label>
+                        Target audience
+                        <input type="text" name="target_audience" required placeholder="e.g. Dentists in Texas doing $50k+/month">
+                    </label>
+                </div>
+
+                <div class="form-grid">
+                    <label>
+                        Monthly leads count
+                        <input type="number" name="monthly_leads" min="0" required placeholder="20">
+                    </label>
+                    <label>
+                        Monthly closed clients
+                        <input type="number" name="monthly_closed_clients" min="0" required placeholder="3">
+                    </label>
+                </div>
+
+                <label>
+                    Biggest frustration
+                    <textarea name="biggest_frustration" required rows="4" placeholder="Be specific: where are you losing deals?"></textarea>
+                </label>
+
+                <div class="actions">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary">Back</a>
+                    <button id="submitButton" type="submit" class="btn btn-primary">Analyze My Business</button>
+                </div>
+            </form>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
